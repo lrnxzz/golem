@@ -1,0 +1,35 @@
+version: 2
+
+project_name: golem
+
+# The modules are released on tags of their own, like core/v0.1.0, which the changelog skips.
+git:
+  ignore_tags:
+    - "*/*"
+
+# A library ships its source; the release is the tags, the changelog and the GitHub Release.
+builds:
+  - skip: true
+
+changelog:
+  use: github
+  sort: asc
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\(.+\))??!?:.+$'
+      order: 0
+    - title: Fixes
+      regexp: '^.*?fix(\(.+\))??!?:.+$'
+      order: 1
+    - title: Others
+      order: 999
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+
+release:
+  github:
+    owner: lrnxzz
+    name: golem

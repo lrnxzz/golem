@@ -1,0 +1,42 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: standard
+  enable:
+    - errorlint
+    - misspell
+    - nolintlint
+    - unconvert
+    - unparam
+    - usestdlibvars
+  settings:
+    errcheck:
+      exclude-functions:
+        # A trace is written for a person to read, and a write that fails has nowhere else to be told.
+        - fmt.Fprintf
+        # Deflating a frame and laying out a table write to memory, which does not fail.
+        - (*compress/zlib.Writer).Write
+        - (*text/tabwriter.Writer).Flush
+  exclusions:
+    rules:
+      # Closing a socket or a stream on the way out has nothing to do with a failed close.
+      - linters:
+          - errcheck
+        text: "Error return value of `.+\\.Close` is not checked"
+      # A test sends from one side and checks what the other side received, which is where a failure shows.
+      - linters:
+          - errcheck
+        path: _test\.go
+      # staticcheck takes Listeners.Notify for a function that never returns nil, and it returns nil for
+      # every packet that has no listener.
+      - linters:
+          - staticcheck
+        path: core/conn/conn\.go
+        text: "SA4023"
+
+formatters:
+  enable:
+    - gofumpt

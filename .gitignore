@@ -1,0 +1,7 @@
+coverage.out
+coverage.html
+dist/
+
+# A local workspace of the three modules, which the scripts create when there is none.
+go.work
+go.work.sum
