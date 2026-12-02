@@ -57,9 +57,20 @@ jobs:
       - name: Run the tests of every module
         run: scripts/test.sh
 
+      # The tool finds the files of several modules through Go, which its Docker action does not have.
       - name: Check coverage
-        uses: vladopajic/go-test-coverage@v2
-        with:
-          config: .testcoverage.yml
-          git-token: ${{ github.ref_name == 'main' && secrets.GITHUB_TOKEN || '' }}
-          git-branch: badges
+        env:
+          GIT_TOKEN: ${{ github.ref_name == 'main' && secrets.GITHUB_TOKEN || '' }}
+        run: |
+          arguments=(--config=.testcoverage.yml --github-action-output=true)
+
+          if [[ -n "$GIT_TOKEN" ]]; then
+            arguments+=(
+              --git-token="$GIT_TOKEN"
+              --git-repository="$GITHUB_REPOSITORY"
+              --git-branch=badges
+              --git-file-name=".badges/$GITHUB_REF_NAME/coverage.svg"
+            )
+          fi
+
+          go run github.com/vladopajic/go-test-coverage/v2@latest "${arguments[@]}"
