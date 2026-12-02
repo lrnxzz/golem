@@ -23,9 +23,10 @@ jobs:
           go-version: stable
           cache-dependency-path: "**/go.sum"
 
+      # Go is the stable release, and a linter older than it cannot read its packages.
       - uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.13
+          version: latest
           install-only: true
 
       - name: Lint every module
