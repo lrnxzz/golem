@@ -1,5 +1,4 @@
 profile: coverage.out
-local-prefix: github.com/lrnxzz/golem
 
 threshold:
   total: 90
